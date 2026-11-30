@@ -97,8 +97,6 @@ static inline void _alifUStr_initStaticStrings(AlifInterpreter* interp) {
 	_alifUStr_internStatic(interp, &string);
 	string = &ALIF_ID(Closure);
 	_alifUStr_internStatic(interp, &string);
-	string = &ALIF_ID(Code);
-	_alifUStr_internStatic(interp, &string);
 	string = &ALIF_ID(Count);
 	_alifUStr_internStatic(interp, &string);
 	string = &ALIF_ID(Decode);
@@ -246,6 +244,8 @@ static inline void _alifUStr_initStaticStrings(AlifInterpreter* interp) {
 	string = &ALIF_STR(AnonString);
 	_alifUStr_internStatic(interp, &string);
 	string = &ALIF_STR(Builtins);
+	_alifUStr_internStatic(interp, &string);
+	string = &ALIF_STR(Code);
 	_alifUStr_internStatic(interp, &string);
 	string = &ALIF_STR(DblPercent);
 	_alifUStr_internStatic(interp, &string);

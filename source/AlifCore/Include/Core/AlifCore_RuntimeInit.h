@@ -694,7 +694,8 @@
 	INIT_USTR(AnonDictComp, "<فهرس_ضمني>"), \
 	INIT_USTR(AnonModule, "<وحدة>"), /* //* alif */ \
 	INIT_USTR(AnonString, "<نص>"), \
-	INIT_STR(Builtins, "الضمنيات"), \
+	INIT_USTR(Builtins, "الضمنيات"), \
+	INIT_USTR(Code, "رمز"), \
     INIT_STR(DblPercent, "%%"), \
     INIT_STR(Defaults, ".defaults"), \
     INIT_STR(DotLocals, ".<locals>"), \
@@ -820,7 +821,6 @@
 	INIT_ID(Closed), \
 	INIT_ID(CloseFD), \
 	INIT_ID(Closure), \
-	INIT_ID(Code), \
 	INIT_ID(Count), \
 	INIT_ID(Decode), \
 	INIT_ID(Decoder), \

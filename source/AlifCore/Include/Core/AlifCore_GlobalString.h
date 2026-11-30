@@ -54,7 +54,8 @@ public:
 		STRUCT_FOR_USTR(AnonDictComp, "<فهرس_ضمني>")
 		STRUCT_FOR_USTR(AnonModule, "<وحدة>") //* alif
 		STRUCT_FOR_USTR(AnonString, "<نص>")
-		STRUCT_FOR_STR(Builtins, "الضمنيات")
+		STRUCT_FOR_USTR(Builtins, "الضمنيات")
+		STRUCT_FOR_USTR(Code, "رمز")
 		STRUCT_FOR_STR(DblPercent, "%%")
 		STRUCT_FOR_STR(Defaults, ".defaults")
 		STRUCT_FOR_STR(DotLocals, ".<locals>")
@@ -181,7 +182,6 @@ public:
 		STRUCT_FOR_ID(Closed)
 		STRUCT_FOR_ID(CloseFD)
 		STRUCT_FOR_ID(Closure)
-		STRUCT_FOR_ID(Code)
 		STRUCT_FOR_ID(Count)
 		STRUCT_FOR_ID(Decode)
 		STRUCT_FOR_ID(Decoder)

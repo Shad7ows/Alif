@@ -416,9 +416,15 @@ static AlifIntT systemExit_init(AlifSystemExitObject* self,
 	return 0;
 }
 
+
+static AlifMemberDef _systemExitMembers_[] = { // 713
+	{"رمز", ALIF_T_OBJECT, offsetof(AlifSystemExitObject, code), 0},
+	{nullptr}
+};
+
 // 719
 COMPLEXEXTENDSEXCEPTION(_excBaseException_, SystemExit, SystemExit, خروج_نظام,
-	systemExit, 0, 0, nullptr/*_systemExitMembers_*/, 0, 0,
+	systemExit, 0, 0, _systemExitMembers_, 0, 0,
 	"Request to exit from the interpreter.");
 
 

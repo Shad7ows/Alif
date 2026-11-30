@@ -225,7 +225,7 @@ AlifIntT _alif_handleSystemExit(AlifIntT* _exitcodeP) { // 591
 
 	AlifObject* exc = alifErr_getRaisedException();
 
-	AlifObject* code; code = alifObject_getAttr(exc, &ALIF_ID(Code));
+	AlifObject* code; code = alifObject_getAttr(exc, &ALIF_STR(Code));
 	if (code == nullptr) {
 		alifErr_clear();
 	}
