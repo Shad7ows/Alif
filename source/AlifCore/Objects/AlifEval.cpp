@@ -2197,6 +2197,21 @@ resume_frame:
 				stackPointer += 1;
 				DISPATCH();
 			} // ------------------------------------------------------------ //
+			TARGET(LOAD_FAST_LOAD_FAST) {
+				_frame->instrPtr = nextInstr;
+				nextInstr += 1;
+				//INSTRUCTION_STATS(LOAD_FAST_LOAD_FAST);
+				AlifStackRef value1{};
+				AlifStackRef value2{};
+				uint32_t oparg1 = oparg >> 4;
+				uint32_t oparg2 = oparg & 15;
+				value1 = alifStackRef_dup(GETLOCAL(oparg1));
+				value2 = alifStackRef_dup(GETLOCAL(oparg2));
+				stackPointer[0] = value1;
+				stackPointer[1] = value2;
+				stackPointer += 2;
+				DISPATCH();
+			} // ------------------------------------------------------------ //
 			TARGET(LOAD_GLOBAL) {
 				_frame->instrPtr = nextInstr;
 				nextInstr += 5;
@@ -2645,6 +2660,35 @@ resume_frame:
 				value = stackPointer[-1];
 				SETLOCAL(oparg, value);
 				stackPointer += -1;
+				DISPATCH();
+			} // ------------------------------------------------------------ //
+			TARGET(STORE_FAST_LOAD_FAST) {
+				_frame->instrPtr = nextInstr;
+				nextInstr += 1;
+				//INSTRUCTION_STATS(STORE_FAST_LOAD_FAST);
+				AlifStackRef value1{};
+				AlifStackRef value2{};
+				value1 = stackPointer[-1];
+				uint32_t oparg1 = oparg >> 4;
+				uint32_t oparg2 = oparg & 15;
+				SETLOCAL(oparg1, value1);
+				value2 = alifStackRef_dup(GETLOCAL(oparg2));
+				stackPointer[-1] = value2;
+				DISPATCH();
+			} // ------------------------------------------------------------ //
+			TARGET(STORE_FAST_STORE_FAST) {
+				_frame->instrPtr = nextInstr;
+				nextInstr += 1;
+				//INSTRUCTION_STATS(STORE_FAST_STORE_FAST);
+				AlifStackRef value2{};
+				AlifStackRef value1{};
+				value1 = stackPointer[-1];
+				value2 = stackPointer[-2];
+				uint32_t oparg1 = oparg >> 4;
+				uint32_t oparg2 = oparg & 15;
+				SETLOCAL(oparg1, value1);
+				SETLOCAL(oparg2, value2);
+				stackPointer += -2;
 				DISPATCH();
 			} // ------------------------------------------------------------ //
 			TARGET(STORE_GLOBAL) {

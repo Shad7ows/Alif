@@ -1575,6 +1575,53 @@ static AlifIntT optimize_cfg(CFGBuilder* _g, AlifObject* _consts,
 }
 
 
+
+static void make_superInstruction(CFGInstr* _inst1,
+	CFGInstr* _inst2, AlifIntT _superOp) { // 1923
+	int32_t line1 = _inst1->loc.lineNo;
+	int32_t line2 = _inst2->loc.lineNo;
+	/* Skip if instructions are on different lines */
+	if (line1 >= 0 and line2 >= 0 and line1 != line2) {
+		return;
+	}
+	if (_inst1->oparg >= 16 or _inst2->oparg >= 16) {
+		return;
+	}
+	INSTR_SET_OP1(_inst1, _superOp, (_inst1->oparg << 4) | _inst2->oparg);
+	INSTR_SET_OP0(_inst2, NOP);
+}
+
+static AlifIntT insert_superInstructions(CFGBuilder* g) { // 1939
+	for (BasicBlock* b = g->entryBlock; b != nullptr; b = b->next) {
+
+		for (AlifIntT i = 0; i < b->iused; i++) {
+			CFGInstr* inst = &b->instr[i];
+			int nextop = i + 1 < b->iused ? b->instr[i + 1].opcode : 0;
+			switch (inst->opcode) {
+			case LOAD_FAST:
+				if (nextop == LOAD_FAST) {
+					make_superInstruction(inst, &b->instr[i + 1], LOAD_FAST_LOAD_FAST);
+				}
+				break;
+			case STORE_FAST:
+				switch (nextop) {
+				case LOAD_FAST:
+					make_superInstruction(inst, &b->instr[i + 1], STORE_FAST_LOAD_FAST);
+					break;
+				case STORE_FAST:
+					make_superInstruction(inst, &b->instr[i + 1], STORE_FAST_STORE_FAST);
+					break;
+				}
+				break;
+			}
+		}
+	}
+	AlifIntT res = remove_redundantNops(g);
+	return res;
+}
+
+
+
 static inline void maybe_push(BasicBlock* _b,
 	uint64_t _unsafeMask, BasicBlock*** _sp) { // 1951
 	// Push b if the unsafe mask is giving us any new information.
@@ -2098,7 +2145,7 @@ AlifIntT alifCFG_optimizeCodeUnit(CFGBuilder* _g, AlifObject* _consts,
 	RETURN_IF_ERROR(
 		addChecksFor_loadsOfUninitializedVariables(
 			_g->entryBlock, _nlocals, _nparams));
-	//RETURN_IF_ERROR(insert_superInstructions(_g));
+	RETURN_IF_ERROR(insert_superInstructions(_g));
 
 	RETURN_IF_ERROR(push_coldBlocksToEnd(_g));
 	RETURN_IF_ERROR(resolve_lineNumbers(_g, _firstLineno));

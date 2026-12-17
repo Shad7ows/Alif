@@ -312,8 +312,8 @@ AlifIntT _alifOpcode_numPopped(AlifIntT _opcode, AlifIntT _oparg) {
 		return 0;
 	case LOAD_FAST_CHECK:
 		return 0;
-		//case LOAD_FAST_LOAD_FAST:
-		//	return 0;
+	case LOAD_FAST_LOAD_FAST:
+		return 0;
 	case LOAD_FROM_DICT_OR_DEREF:
 		return 1;
 	case LOAD_FROM_DICT_OR_GLOBALS:
@@ -416,8 +416,8 @@ AlifIntT _alifOpcode_numPopped(AlifIntT _opcode, AlifIntT _oparg) {
 		return 1;
 	case STORE_FAST:
 		return 1;
-		//case STORE_FAST_LOAD_FAST:
-		//	return 1;
+	case STORE_FAST_LOAD_FAST:
+		return 1;
 	case STORE_FAST_MAYBE_NULL:
 		return 1;
 	case STORE_FAST_STORE_FAST:
@@ -778,8 +778,8 @@ AlifIntT _alifOpcode_numPushed(AlifIntT _opcode, AlifIntT _oparg) {
 		return 1;
 	case LOAD_FAST_CHECK:
 		return 1;
-		//case LOAD_FAST_LOAD_FAST:
-		//	return 2;
+	case LOAD_FAST_LOAD_FAST:
+		return 2;
 	case LOAD_FROM_DICT_OR_DEREF:
 		return 1;
 	case LOAD_FROM_DICT_OR_GLOBALS:
@@ -882,8 +882,8 @@ AlifIntT _alifOpcode_numPushed(AlifIntT _opcode, AlifIntT _oparg) {
 		return 0;
 	case STORE_FAST:
 		return 0;
-		//case STORE_FAST_LOAD_FAST:
-		//	return 1;
+	case STORE_FAST_LOAD_FAST:
+		return 1;
 	case STORE_FAST_MAYBE_NULL:
 		return 0;
 	case STORE_FAST_STORE_FAST:
@@ -1441,7 +1441,7 @@ const uint8_t _alifOpcodeDeopt_[256] = {
 	STORE_ATTR, // STORE_ATTR // 105
 	STORE_DEREF, // STORE_DEREF // 106
 	STORE_FAST, // STORE_FAST // 107
-	0, //STORE_FAST_LOAD_FAST, // STORE_FAST_LOAD_FAST // 108
+	STORE_FAST_LOAD_FAST, // STORE_FAST_LOAD_FAST // 108
 	STORE_FAST_STORE_FAST, // STORE_FAST_STORE_FAST // 109
 	STORE_GLOBAL, // STORE_GLOBAL // 110
 	STORE_NAME, // STORE_NAME // 111
