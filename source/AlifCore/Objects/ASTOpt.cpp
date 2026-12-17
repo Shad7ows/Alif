@@ -661,9 +661,9 @@ static AlifIntT astfold_mod(ModuleTy _node,
 	case ModK_::InteractiveK:
 		CALL_SEQ(astFold_stmt, Stmt, _node->V.interactive.body);
 		break;
-	//case ModK_::ExpressionK:
-	//	CALL(astFold_expr, ExprTy, _node->V.expression.body);
-	//	break;
+	case ModK_::ExpressionK:
+		CALL(astFold_expr, ExprTy, _node->V.expression.body);
+		break;
 		// The following top level nodes don't participate in constant folding
 	case ModK_::FunctionTypeK:
 		break;
@@ -843,7 +843,7 @@ static AlifIntT astFold_stmt(StmtTy _node,
 		CALL(astFold_body, ASDLSeq, _node->V.asyncFunctionDef.body);
 		CALL_SEQ(astFold_expr, Expr, _node->V.asyncFunctionDef.decoratorList);
 		if (!(_state->features & CO_FUTURE_ANNOTATIONS)) {
-			//CALL_OPT(astFold_expr, ExprTy, _node->V.asyncFunctionDef.returns);
+			CALL_OPT(astFold_expr, ExprTy, _node->V.asyncFunctionDef.returns);
 		}
 		break;
 	case StmtK_::ClassDefK:
@@ -904,6 +904,10 @@ static AlifIntT astFold_stmt(StmtTy _node,
 		CALL_SEQ(astFold_withItem, WithItem, _node->V.asyncWith.items);
 		CALL_SEQ(astFold_stmt, Stmt, _node->V.asyncWith.body);
 		break;
+	case RaiseK:
+		CALL_OPT(astFold_expr, ExprTy, _node->V.raise.exc);
+		CALL_OPT(astFold_expr, ExprTy, _node->V.raise.cause);
+		break;
 	case StmtK_::TryK:
 		CALL_SEQ(astFold_stmt, Stmt, _node->V.try_.body);
 		CALL_SEQ(astFold_exceptHandler, Excepthandler, _node->V.try_.handlers);
@@ -916,6 +920,10 @@ static AlifIntT astFold_stmt(StmtTy _node,
 		CALL_SEQ(astFold_stmt, Stmt, _node->V.tryStar.else_);
 		CALL_SEQ(astFold_stmt, Stmt, _node->V.tryStar.finalBody);
 		break;
+	//case AssertK:
+	//	CALL(astFold_expr, ExprTy, _node->V.assert.test);
+	//	CALL_OPT(astFold_expr, ExprTy, _node->V.assert.msg);
+	//	break;
 	case StmtK_::ExprK:
 		CALL(astFold_expr, ExprTy, _node->V.expression.val);
 		break;
