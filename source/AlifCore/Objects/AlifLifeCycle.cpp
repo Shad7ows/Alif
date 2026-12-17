@@ -223,7 +223,7 @@ static AlifIntT interpreter_updateConfig(AlifThread* tstate,
 	if (alif_isMainInterpreter(tstate->interpreter)) {
 		AlifStatus status = _alifPathConfig_updateGlobal(config);
 		if (ALIFSTATUS_EXCEPTION(status)) {
-			//_alifErr_setFromalifStatus(status);
+			//_alifErr_setFromAlifStatus(status);
 			return -1;
 		}
 	}
@@ -686,7 +686,7 @@ static AlifStatus initInterpreter_main(AlifThread* _thread) { // 1156
 
 	if (isMainInterpreter) {
 		if (_alifSignal_init(config->installSignalHandlers) < 0) {
-			//return ALIFSTATUS_ERR("can't initialize signals");
+			return ALIFSTATUS_ERR("can't initialize signals");
 		}
 
 		//if (config->tracemalloc) {
@@ -702,7 +702,7 @@ static AlifStatus initInterpreter_main(AlifThread* _thread) { // 1156
 	status = init_setBuiltinsOpen();
 	if (ALIFSTATUS_EXCEPTION(status)) return status;
 
-	//status = add_mainmodule(interpreter);
+	//status = add_mainModule(interpreter);
 	//if (ALIFSTATUS_EXCEPTION(status)) return status;
 
 	// need work
