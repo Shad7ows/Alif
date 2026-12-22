@@ -1481,21 +1481,11 @@ wchar_t* _alif_normPathAndSize(wchar_t* path,
 #endif
 #define SEP_OR_END(x) (IS_SEP(x) || IS_END(x))
 
-	if (p1[0] == L'.' && IS_SEP(&p1[1])) {
-		// Skip leading '.\'
-		path = &path[2];
-		while (IS_SEP(path)) {
-			path++;
-		}
-		p1 = p2 = minP2 = path;
-		lastC = SEP;
-	}
-	else {
-		AlifSizeT drvsize, rootsize;
-		_alif_skipRoot(path, size, &drvsize, &rootsize);
-		if (drvsize || rootsize) {
-			// Skip past root and update minP2
-			p1 = &path[drvsize + rootsize];
+	AlifSizeT drvsize{}, rootsize{};
+	_alif_skipRoot(path, size, &drvsize, &rootsize);
+	if (drvsize || rootsize) {
+		// Skip past root and update minP2
+		p1 = &path[drvsize + rootsize];
 		#ifndef ALTSEP
 			p2 = p1;
 		#else
@@ -1512,6 +1502,17 @@ wchar_t* _alif_normPathAndSize(wchar_t* path,
 				minP2++;
 			}
 		#endif
+	}
+	if (p1[0] == L'.' && SEP_OR_END(&p1[1])) {
+		// Skip leading '.\'
+		lastC = *++p1;
+		#ifdef ALTSEP
+			if (lastC == ALTSEP) {
+				lastC = SEP;
+			}
+		#endif
+		while (IS_SEP(p1)) {
+			p1++;
 		}
 	}
 
